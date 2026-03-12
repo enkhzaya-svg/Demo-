@@ -25,7 +25,7 @@
         /* A4 Document Styling - Strictly 1 page */
         #pdf-content {
             width: 210mm;
-            height: 297mm;
+            height: 297mm; /* Fixed A4 Height */
             background: white;
             padding: 20mm 20mm;
             margin: 0 auto;
@@ -56,7 +56,7 @@
             transform: translate(-50%, -50%) rotate(-45deg);
             font-size: 140px;
             font-weight: 900;
-            color: rgba(37, 99, 235, 0.015);
+            color: rgba(37, 99, 235, 0.012);
             white-space: nowrap;
             pointer-events: none;
             z-index: 0;
@@ -78,28 +78,13 @@
             justify-content: center;
         }
 
-        /* PRINT STYLES - Crucial for Browser Print and PDF */
         @media print {
-            @page {
-                size: A4;
-                margin: 0;
-            }
-            body { 
-                background: white !important; 
-                margin: 0 !important; 
-                padding: 0 !important;
-            }
             .no-print { display: none !important; }
             #pdf-content { 
                 box-shadow: none !important; 
                 margin: 0 !important;
                 width: 210mm !important;
                 height: 297mm !important;
-                position: absolute;
-                top: 0;
-                left: 0;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
             }
         }
     </style>
@@ -108,8 +93,8 @@
 
     <!-- Loader -->
     <div id="loader">
-        <div class="bg-white p-10 rounded-[2.5rem] shadow-2xl text-center max-w-sm w-full border border-slate-100">
-            <div class="w-14 h-14 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-6"></div>
+        <div class="bg-white p-8 rounded-3xl shadow-2xl text-center max-w-sm w-full border border-slate-100">
+            <div class="w-14 h-14 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
             <p class="font-bold text-slate-800 text-lg">PDF файлыг бэлдэж байна...</p>
         </div>
     </div>
@@ -130,13 +115,7 @@
                     <div class="space-y-8">
                         <div class="space-y-3">
                             <label class="text-[12px] font-extrabold text-slate-400 uppercase tracking-widest ml-1">Хэрэглэгчийн нэр</label>
-                            <input type="text" id="input-username" placeholder="Батаа" 
-                                class="tuss-input w-full px-6 py-5 rounded-2xl bg-slate-50 border border-slate-100 outline-none transition-all font-bold text-xl text-slate-700"
-                                oninput="syncData()">
-                        </div>
-                        <div class="space-y-3">
-                            <label class="text-[12px] font-extrabold text-slate-400 uppercase tracking-widest ml-1">Нууц үг</label>
-                            <input type="text" id="input-password" placeholder="Tuss@2026" 
+                            <input type="text" id="input-username" placeholder="И-мэйл эсвэл нэр..." 
                                 class="tuss-input w-full px-6 py-5 rounded-2xl bg-slate-50 border border-slate-100 outline-none transition-all font-bold text-xl text-slate-700"
                                 oninput="syncData()">
                         </div>
@@ -154,7 +133,7 @@
 
                 <div class="bg-blue-600 p-8 rounded-[2.5rem] text-white shadow-xl">
                     <p class="text-[15px] leading-relaxed font-bold text-center">
-                        💡 Текст хуулж болох нэг хуудас PDF файл татагдана.
+                        💡 Нууц үгийн зааварчилгааг нэмсэн 1 хуудас PDF татагдана.
                     </p>
                 </div>
             </div>
@@ -167,14 +146,14 @@
                     
                     <div class="flex justify-between items-start relative z-10 mb-16">
                         <div>
-                            <h1 class="text-3xl font-black text-slate-900 tracking-tighter leading-none">TUSS<span class="text-blue-600">.IO</span></h1>
+                            <h1 class="text-4xl font-black text-slate-900 tracking-tighter leading-none">TUSS<span class="text-blue-600">.IO</span></h1>
                             <p class="text-[8px] font-bold text-blue-600 uppercase mt-2 max-w-[280px] leading-relaxed tracking-wider">
                                 Хиймэл оюун ухаанд суурилсан комплаенс удирдлагын цогц шийдэл.
                             </p>
                         </div>
                         <div class="text-right">
                             <p class="text-[9px] font-bold text-slate-300 uppercase tracking-[0.2em] mb-1">Мэдэгдэл гаргасан</p>
-                            <p class="text-base font-black text-slate-800 tabular-nums" id="pdf-date">2026.03.06</p>
+                            <p class="text-base font-black text-slate-800 tabular-nums" id="pdf-date">2026.03.12</p>
                         </div>
                     </div>
 
@@ -186,33 +165,35 @@
 
                         <div class="space-y-6 mb-12">
                             <p class="text-xl font-bold text-slate-800 tracking-tight text-wrap break-words leading-snug">Сайн байна уу? Танд энэ өдрийн мэнд хүргэе.</p>
-                            <p class="text-base text-slate-500 leading-relaxed max-w-[600px] font-medium">
+                            <p class="text-base text-slate-500 leading-relaxed max-w-[600px] font-medium mb-4">
                                 Та манай <span class="text-slate-900 font-extrabold border-b-4 border-blue-50/60 pb-0.5">TUSS.IO</span> систем дээр <span class="font-black text-blue-600">СТАНДАРТ БАГЦЫГ</span> 14 хоногийн турш үнэ төлбөргүй ашиглах "Демо" эрхтэй боллоо.
                             </p>
+                            
+                            <!-- Шинээр нэмэгдсэн текст -->
+                            <div class="bg-blue-50/50 p-6 rounded-2xl border-l-4 border-blue-600">
+                                <p class="text-[15px] text-slate-700 font-bold leading-relaxed">
+                                    Таны мэйл хаягаар нууц үгийг илгээсэн ба та мэйл хаягаасаа нууц үгээ хараад нэвтэрч орно уу.
+                                </p>
+                            </div>
                         </div>
 
                         <!-- Credentials Panel -->
                         <div class="bg-slate-50 p-10 rounded-[2.5rem] border border-slate-100 mb-12 relative overflow-hidden">
                             <div class="flex items-center gap-3 mb-6">
                                 <div class="w-1 h-5 blue-gradient rounded-full"></div>
-                                <span class="text-[10px] font-black text-blue-600 uppercase tracking-[0.3em]">Нэвтрэх мэдээлэл</span>
+                                <span class="text-[10px] font-black text-blue-600 uppercase tracking-[0.4em]">Нэвтрэх мэдээлэл</span>
                             </div>
 
-                            <div class="grid grid-cols-2 gap-10 relative z-10">
+                            <div class="relative z-10">
                                 <div class="space-y-1">
                                     <p class="text-[9px] font-bold text-slate-400 uppercase tracking-[0.2em]">Хэрэглэгчийн нэр</p>
                                     <p class="text-lg font-black text-slate-900 tracking-tight break-all leading-tight" id="pdf-username">Нэр оруулах</p>
                                 </div>
-                                <div class="space-y-1">
-                                    <p class="text-[9px] font-bold text-slate-400 uppercase tracking-[0.2em]">Нууц үг</p>
-                                    <p class="text-lg font-black text-slate-900 tracking-tight break-all leading-tight" id="pdf-password">Нууц үг оруулах</p>
-                                </div>
                             </div>
                         </div>
 
-                        <!-- Row based Instructions with prettier icons -->
+                        <!-- Instructions -->
                         <div class="space-y-4">
-                            <!-- Step 1 Row -->
                             <div class="flex items-center gap-6 p-5 rounded-3xl bg-white border border-slate-100 shadow-sm">
                                 <div class="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center shrink-0 text-blue-600">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -225,7 +206,6 @@
                                 </div>
                             </div>
 
-                            <!-- Step 2 Row -->
                             <div class="flex items-center gap-6 p-5 rounded-3xl bg-emerald-50 border border-emerald-100">
                                 <div class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center shrink-0 text-emerald-600 shadow-sm border border-emerald-50">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -240,6 +220,7 @@
                         </div>
                     </div>
 
+                    <!-- Footer -->
                     <div class="relative z-10 pt-10 border-t border-slate-100 mt-auto flex flex-col items-center justify-center">
                         <a href="https://new.tuss.io/login/mn" target="_blank" class="text-2xl font-black text-blue-600 tracking-tighter hover:scale-105 transition-transform duration-300">
                             tuss.io
@@ -256,10 +237,10 @@
     <script>
         function syncData() {
             const user = document.getElementById('input-username').value;
-            const pass = document.getElementById('input-password').value;
             document.getElementById('pdf-username').innerText = user || 'Нэр оруулах';
-            document.getElementById('pdf-password').innerText = pass || 'Нууц үг оруулах';
-            document.getElementById('pdf-date').innerText = new Date().toLocaleDateString('mn-MN', { 
+            
+            const now = new Date();
+            document.getElementById('pdf-date').innerText = now.toLocaleDateString('mn-MN', { 
                 year: 'numeric', 
                 month: '2-digit', 
                 day: '2-digit' 
@@ -275,7 +256,6 @@
 
             const element = document.getElementById('pdf-content');
             
-            // PDF options for strictly 1 page
             const options = {
                 margin: 0,
                 filename: `TUSS_Notification_${user.trim().replace(/\s+/g, '_')}.pdf`,
@@ -296,7 +276,6 @@
                 }
             };
 
-            // Force element style during PDF generation
             const originalStyle = element.getAttribute('style');
             element.style.height = '297mm';
             element.style.width = '210mm';
